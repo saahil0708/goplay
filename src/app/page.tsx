@@ -1,69 +1,68 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Navbar from "@/components/global/navbar";
+import Hero from "@/components/home/hero";
+import StatsSection from "@/components/home/stats";
+import FlooringSection from "@/components/home/flooring";
+import EquipmentSection from "@/components/home/equipment";
+import GallerySection from "@/components/home/gallery";
+import HowItWorksSection from "@/components/home/how-it-works";
+import ServicesSection from "@/components/home/services";
+import ClientsSection from "@/components/home/clients";
+import WhyChooseUsSection from "@/components/home/why-choose-us";
+import FAQSection from "@/components/home/faq";
+import ContactCTASection from "@/components/home/contact";
+import Footer from "@/components/global/footer";
+import SmoothScrollProvider from "@/components/global/smooth-scroll";
 
-export default function Home() {
+export default function App() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+    <SmoothScrollProvider>
+      <main className="bg-[#F8F9FA]" suppressHydrationWarning>
+        {/* Turf background scoped to only the hero area */}
+        <div className="relative overflow-hidden isolate" suppressHydrationWarning>
+          <div className="absolute inset-0 -z-10 pointer-events-none" suppressHydrationWarning>
+            <img
+              src="/images/hero-turf.png"
+              alt="Hero sports turf background"
+              className="w-full h-full object-cover object-center"
             />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
+          <Navbar />
+          <Hero />
         </div>
+
+        {/* Stats Counter Section */}
+        <div suppressHydrationWarning><StatsSection /></div>
+
+        {/* Flooring Systems Section */}
+        <div suppressHydrationWarning><FlooringSection /></div>
+
+        {/* Equipment Catalog Section */}
+        <div suppressHydrationWarning><EquipmentSection /></div>
+
+        {/* Real Work & Project Showcase Gallery Section */}
+        <div suppressHydrationWarning><GallerySection /></div>
+
+        {/* How It Works Section */}
+        <div suppressHydrationWarning><HowItWorksSection /></div>
+
+        {/* 15 Core Services Section */}
+        <div suppressHydrationWarning><ServicesSection /></div>
+
+        {/* Hanging Physics String Client Voices Section */}
+        <div suppressHydrationWarning><ClientsSection /></div>
+
+        {/* Why Choose Us & Institutional Clients Section */}
+        <div suppressHydrationWarning><WhyChooseUsSection /></div>
+
+        {/* Technical FAQ Intel Section */}
+        <div suppressHydrationWarning><FAQSection /></div>
+
+        {/* GoPlay Promise & Interactive Project Contact Form */}
+        <div suppressHydrationWarning><ContactCTASection /></div>
+
+        {/* Standalone Global Footer */}
+        <div suppressHydrationWarning><Footer /></div>
       </main>
-    </div>
+    </SmoothScrollProvider>
   );
 }

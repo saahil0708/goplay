@@ -1,0 +1,139 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
+import { FiMenu, FiX, FiArrowRight, FiInstagram, FiTwitter, FiLinkedin } from "react-icons/fi";
+import { FluidArrowRight } from "@/utils/fluid_arrow";
+
+const NAV_LINKS = [
+  { name: "Turfs", href: "#" },
+  { name: "Playgrounds", href: "#" },
+  { name: "Projects", href: "#" },
+  { name: "About", href: "#" },
+];
+
+export default function Navbar() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  return (
+    <>
+      <motion.header
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className="relative w-full z-50 flex items-center justify-between px-6 md:px-12 py-2 bg-[#FF5722] border-b-3 border-[#09090B]"
+      >
+        {/* Logo with Cartoonish Skewed Badge & Offset Shadow */}
+        <Link href="/" className="flex items-center gap-3 group relative z-[60]">
+          <div className="w-11 h-11 bg-[#09090B] border-3 border-[#09090B] flex items-center justify-center -skew-x-12 shadow-[3px_3px_0px_#FFF8F2] group-hover:scale-105 group-hover:bg-[#A3E635] transition-all duration-300">
+            <span className="font-bebas text-white group-hover:text-[#09090B] text-2xl leading-none pt-1 skew-x-12 font-bold">G</span>
+          </div>
+          <div className="flex flex-col">
+            <span className="font-bebas text-3xl md:text-4xl tracking-wider text-[#09090B] leading-none group-hover:text-white transition-colors font-bold">
+              GOPLAY
+            </span>
+            <span className="font-bebas text-[11px] text-white tracking-widest uppercase font-bold -mt-1">
+              SPORTS INFRASTRUCTURE
+            </span>
+          </div>
+        </Link>
+
+        {/* Menu Toggle */}
+        <button
+          className={`relative z-[60] p-2.5 px-5 rounded-xl border-3 border-[#09090B] transition-all flex items-center gap-2 font-bold shadow-[3px_3px_0px_#09090B] ${
+            isMenuOpen
+              ? "bg-[#09090B] text-white"
+              : "bg-[#09090B] text-white hover:bg-white hover:text-[#09090B]"
+          }`}
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+        >
+          <span className="hidden md:block font-bebas text-lg tracking-widest translate-y-0.5">
+            {isMenuOpen ? "CLOSE" : "MENU"}
+          </span>
+          {isMenuOpen ? <FiX size={22} /> : <FiMenu size={22} />}
+        </button>
+      </motion.header>
+
+      {/* Immersive Full-Screen Menu */}
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, clipPath: "circle(0% at 100% 0%)" }}
+            animate={{ opacity: 1, clipPath: "circle(150% at 100% 0%)" }}
+            exit={{ opacity: 0, clipPath: "circle(0% at 100% 0%)" }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-40 bg-[#09090B]/80 backdrop-blur-xl flex flex-col justify-center px-6 md:px-24"
+          >
+            <div className="max-w-5xl w-full mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-12">
+
+              {/* Navigation Links */}
+              <div className="flex flex-col gap-6 md:gap-8">
+                {NAV_LINKS.map((link, i) => (
+                  <motion.div
+                    key={link.name}
+                    initial={{ opacity: 0, x: -50 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.2 + i * 0.1, duration: 0.5, ease: "easeOut" }}
+                  >
+                    <Link
+                      href={link.href}
+                      onClick={() => setIsMenuOpen(false)}
+                      className="text-5xl md:text-7xl font-bebas tracking-wide text-white hover:text-[#FF5722] transition-colors relative group inline-block"
+                    >
+                      {link.name}
+                      <span className="absolute -bottom-2 left-0 w-0 h-[3px] bg-[#FF5722] group-hover:w-full transition-all duration-400 ease-out" />
+                    </Link>
+                  </motion.div>
+                ))}
+              </div>
+
+              {/* Contact/CTA Area */}
+              <motion.div
+                initial={{ opacity: 0, y: 50 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5, duration: 0.5 }}
+                className="flex flex-col gap-8 max-w-md mt-12 md:mt-0"
+              >
+                <div className="space-y-4">
+                  <h3 className="font-bebas text-5xl md:text-6xl text-white tracking-wide">
+                    READY TO <span className="text-[#FF5722]">BUILD?</span>
+                  </h3>
+                  <p className="font-flexa text-gray-400 text-xl leading-relaxed">
+                    Let's create the ultimate sporting experience together. Get in touch for a premium turf or playground setup that elevates the game.
+                  </p>
+                </div>
+
+                <Link
+                  href="/contact"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="flex items-center justify-between px-8 py-5 bg-white text-[#09090B] font-bebas text-3xl tracking-wider hover:bg-[#FF5722] hover:text-white transition-colors duration-300 group rounded-sm"
+                >
+                  <span className="translate-y-0.5">START A PROJECT</span>
+                  <FluidArrowRight className="group-hover:translate-x-2 transition-transform" size={28} />
+                </Link>
+
+                {/* Socials / Secondary Info */}
+                <div className="flex items-center gap-8 pt-6 border-t border-white/10 mt-2">
+                  <a href="#" className="flex items-center gap-2 font-bebas text-xl text-gray-500 hover:text-[#FF5722] transition-colors tracking-widest group">
+                    <FiInstagram size={20} className="group-hover:-translate-y-1 transition-transform" />
+                    INSTAGRAM
+                  </a>
+                  <a href="#" className="flex items-center gap-2 font-bebas text-xl text-gray-500 hover:text-[#FF5722] transition-colors tracking-widest group">
+                    <FiTwitter size={20} className="group-hover:-translate-y-1 transition-transform" />
+                    TWITTER
+                  </a>
+                  <a href="#" className="flex items-center gap-2 font-bebas text-xl text-gray-500 hover:text-[#FF5722] transition-colors tracking-widest group">
+                    <FiLinkedin size={20} className="group-hover:-translate-y-1 transition-transform" />
+                    LINKEDIN
+                  </a>
+                </div>
+              </motion.div>
+
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
