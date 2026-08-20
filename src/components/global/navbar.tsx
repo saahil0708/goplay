@@ -4,13 +4,13 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiMenu, FiX, FiInstagram, FiTwitter, FiLinkedin } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 import { FluidArrowRight } from "@/utils/fluid_arrow";
 
 const NAV_LINKS = [
-  { name: "Services", href: "#services" },
-  { name: "Projects", href: "#gallery" },
-  { name: "About", href: "#why-us" },
-  { name: "Contact", href: "#contact" },
+  { name: "Projects", href: "/projects" },
+  { name: "About", href: "/about" },
+  { name: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
@@ -105,18 +105,23 @@ export default function Navbar() {
                     READY TO <span className="text-[#4285F4]">BUILD?</span>
                   </h3>
                   <p className="font-flexa text-gray-700 text-xl leading-relaxed">
-                    Let's create the ultimate sporting experience together. Get in touch for a premium turf or playground setup that elevates the game.
+                    Let's create the ultimate sporting experience together. Connect directly with our senior engineers on WhatsApp.
                   </p>
                 </div>
 
-                <Link
-                  href="#contact"
+                <a
+                  href="https://wa.me/919876543210?text=Hi%20GoPlay%2C%20I%20would%20like%20to%20start%20a%20new%20sports%20infrastructure%20project%20with%20your%20team."
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() => setIsMenuOpen(false)}
-                  className="flex items-center justify-between px-8 py-5 bg-[#4285F4] text-white border-3 border-[#09090B] shadow-[5px_5px_0px_#09090B] font-bebas text-3xl tracking-wider hover:bg-[#34A853] transition-colors duration-300 group rounded-xl"
+                  className="flex items-center justify-between px-8 py-5 bg-[#25D366] text-white border-3 border-[#09090B] shadow-[5px_5px_0px_#09090B] font-bebas text-3xl tracking-wider hover:bg-[#20bd5a] hover:shadow-[3px_3px_0px_#09090B] hover:translate-x-0.5 hover:translate-y-0.5 transition-all duration-300 group rounded-xl font-bold"
                 >
-                  <span className="translate-y-0.5">START A PROJECT</span>
+                  <span className="translate-y-0.5 flex items-center gap-3">
+                    <FaWhatsapp size={28} />
+                    START A PROJECT
+                  </span>
                   <FluidArrowRight className="group-hover:translate-x-2 transition-transform" size={28} />
-                </Link>
+                </a>
 
                 {/* Socials / Secondary Info */}
                 <div className="flex items-center gap-8 pt-6 border-t-2 border-[#09090B]/10 mt-2">

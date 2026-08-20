@@ -1,5 +1,4 @@
-"use client";
-
+import Link from "next/link";
 import { ArrowUpRight, Phone, Mail, MapPin } from "lucide-react";
 import { FiInstagram, FiTwitter, FiLinkedin, FiYoutube } from "react-icons/fi";
 
@@ -33,15 +32,15 @@ export default function Footer() {
             <div className="md:col-span-7 grid grid-cols-3 gap-6 font-bebas text-xl tracking-wider text-[#09090B]">
               <div className="flex flex-col space-y-2">
                 <span className="text-gray-400 text-xs font-mono uppercase tracking-widest mb-1 font-bold">Divisions</span>
-                <a href="#flooring" className="hover:text-[#4285F4] transition-colors">Synthetic Turfs</a>
-                <a href="#flooring" className="hover:text-[#4285F4] transition-colors">Flooring Systems</a>
-                <a href="#equipment" className="hover:text-[#4285F4] transition-colors">Equipment</a>
+                <Link href="/projects" className="hover:text-[#4285F4] transition-colors">Synthetic Turfs</Link>
+                <Link href="/projects" className="hover:text-[#4285F4] transition-colors">Flooring Systems</Link>
+                <Link href="/projects" className="hover:text-[#4285F4] transition-colors">Equipment</Link>
               </div>
               <div className="flex flex-col space-y-2">
                 <span className="text-gray-400 text-xs font-mono uppercase tracking-widest mb-1 font-bold">Company</span>
-                <a href="#gallery" className="hover:text-[#34A853] transition-colors">Projects</a>
-                <a href="#why-us" className="hover:text-[#34A853] transition-colors">About Us</a>
-                <a href="#contact" className="hover:text-[#34A853] transition-colors">Contact</a>
+                <Link href="/projects" className="hover:text-[#34A853] transition-colors">Projects</Link>
+                <Link href="/about" className="hover:text-[#34A853] transition-colors">About Us</Link>
+                <Link href="/contact" className="hover:text-[#34A853] transition-colors">Contact</Link>
               </div>
               <div className="flex flex-col space-y-2">
                 <span className="text-gray-400 text-xs font-mono uppercase tracking-widest mb-1 font-bold">Legal</span>

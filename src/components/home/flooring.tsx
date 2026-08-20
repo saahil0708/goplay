@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { ChevronDown, ChevronUp } from "lucide-react";
@@ -156,10 +157,12 @@ export default function FlooringSection() {
                   {/* Expanded Background Material Image Overlay */}
                   {isOpen && (
                     <div className="absolute inset-0 z-0 pointer-events-none">
-                      <img
+                      <Image
                         src={system.image}
                         alt={system.name}
-                        className="w-full h-full object-cover opacity-50 scale-105 transition-transform duration-700"
+                        fill
+                        sizes="100vw"
+                        className="object-cover opacity-50 scale-105 transition-transform duration-700"
                       />
                       <div className="absolute inset-0 bg-gradient-to-r from-[#09090B]/85 via-[#09090B]/65 to-[#09090B]/35" />
                     </div>

@@ -1,12 +1,18 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bebas_Neue } from "next/font/google";
 import "./globals.css";
+import SmoothScrollProvider from "@/components/global/smooth-scroll";
 
 const bebas = Bebas_Neue({ 
   weight: "400", 
   variable: "--font-bebas", 
   subsets: ["latin"] 
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   title: "GoPlay Infrastructure | Turnkey Sports Flooring, Synthetic Turf & Play Equipment India",
@@ -24,7 +30,6 @@ export const metadata: Metadata = {
     "GoPlay Infra Mohali Punjab"
   ],
   authors: [{ name: "GoPlay Infrastructure Ltd." }],
-  viewport: "width=device-width, initial-scale=1",
   robots: {
     index: true,
     follow: true,
@@ -61,7 +66,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={bebas.variable}>
       <body className="bg-[#FFF8F2] text-[#09090B] antialiased" suppressHydrationWarning={true}>
-        {children}
+        <SmoothScrollProvider>
+          {children}
+        </SmoothScrollProvider>
       </body>
     </html>
   );

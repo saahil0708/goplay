@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { GraduationCap, MapPin, CheckCircle2 } from "lucide-react";
 
 interface ClientTestimonial {
@@ -252,10 +253,12 @@ export default function ClientsSection() {
                         isDarkCard ? "border-white/20" : "border-[#09090B]/10"
                       }`}
                     >
-                      <div className="w-12 h-12 rounded-2xl overflow-hidden border-2 border-[#09090B] shrink-0 shadow-[2px_2px_0px_#09090B]">
-                        <img
+                      <div className="w-12 h-12 rounded-2xl overflow-hidden border-2 border-[#09090B] shrink-0 shadow-[2px_2px_0px_#09090B] relative">
+                        <Image
                           src={testimonial.image}
                           alt={testimonial.name}
+                          width={48}
+                          height={48}
                           className="w-full h-full object-cover"
                         />
                       </div>

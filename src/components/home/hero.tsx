@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { FadeIn } from "@/components/animations/FadeIn";
 import {
   Trophy,
@@ -20,10 +22,13 @@ export default function Hero() {
 
       {/* Hero Background Sports Image Overlay */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-        <img
+        <Image
           src="https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=1920&q=80"
           alt="Hero Sports Field Background"
-          className="w-full h-full object-cover opacity-60"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover opacity-60"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#FFF8F2]/80 via-[#FFF8F2]/50 to-[#FFF8F2]" />
       </div>

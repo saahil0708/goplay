@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { Play, Pause, MapPin, ArrowUpRight, Film } from "lucide-react";
 
@@ -124,10 +126,12 @@ export default function GallerySection() {
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <img
-                          src={item.poster}
+                        <Image
+                          src={item.poster || item.mediaUrl}
                           alt={item.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                          fill
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                          className="object-cover group-hover:scale-105 transition-transform duration-700"
                         />
                       )}
                       
@@ -153,10 +157,12 @@ export default function GallerySection() {
                     </div>
                   ) : (
                     <div className="absolute inset-0 w-full h-full">
-                      <img
+                      <Image
                         src={item.mediaUrl}
                         alt={item.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-700"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#09090B]/90 via-[#09090B]/30 to-transparent opacity-80" />
                     </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { ArrowUpRight } from "lucide-react";
 
@@ -218,11 +219,13 @@ export default function EquipmentSection() {
 
               {/* Equipment Background Material Image Overlay */}
               <div className="absolute inset-0 z-0 pointer-events-none">
-                <img
+                <Image
                   key={item.code}
                   src={item.image}
                   alt={item.name}
-                  className="w-full h-full object-cover opacity-35 scale-105 transition-all duration-700"
+                  fill
+                  sizes="100vw"
+                  className="object-cover opacity-35 scale-105 transition-all duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-[#FFF8F2]/95 via-[#FFF8F2]/80 to-[#FFF8F2]/45" />
               </div>

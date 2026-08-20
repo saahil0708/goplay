@@ -11,7 +11,6 @@ import WhyChooseUsSection from "@/components/home/why-choose-us";
 import FAQSection from "@/components/home/faq";
 import ContactCTASection from "@/components/home/contact";
 import Footer from "@/components/global/footer";
-import SmoothScrollProvider from "@/components/global/smooth-scroll";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -64,7 +63,7 @@ const jsonLd = {
 
 export default function App() {
   return (
-    <SmoothScrollProvider>
+    <>
       {/* Structured JSON-LD Data for Search Engines */}
       <script
         type="application/ld+json"
@@ -111,6 +110,6 @@ export default function App() {
         {/* Footer */}
         <div suppressHydrationWarning><Footer /></div>
       </main>
-    </SmoothScrollProvider>
+    </>
   );
 }
