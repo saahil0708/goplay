@@ -9,7 +9,7 @@ const items = [
     code: "MKC",
     name: "Marker Cones",
     tagline: "High-visibility slalom cones in six sizes — built for precision field drills.",
-    color: "#FF5722",
+    color: "#4285F4",
     category: "Field Markers",
     image: "https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=1600&q=80",
     specs: [
@@ -24,7 +24,7 @@ const items = [
     code: "HRD",
     name: "Hurdles",
     tagline: "Bounce-back safety frames — adjustable heights, snaps upright after every stride.",
-    color: "#FF5722",
+    color: "#EA4335",
     category: "Jump Training",
     image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1600&q=80",
     specs: [
@@ -39,7 +39,7 @@ const items = [
     code: "AGL",
     name: "Agility Ladders",
     tagline: "Flat and round rung speed ladders — single and multi-colour, fixed or movable.",
-    color: "#16A34A",
+    color: "#34A853",
     category: "Speed & Coordination",
     image: "https://images.unsplash.com/photo-1517649763962-0c623266ddc0?auto=format&fit=crop&w=1600&q=80",
     specs: [
@@ -54,7 +54,7 @@ const items = [
     code: "TAP",
     name: "Training Arcs & Poles",
     tagline: "Slalom poles and pass-under arcs with spiked or domed base options.",
-    color: "#D97706",
+    color: "#FBBC05",
     category: "Skill Drills",
     image: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=1600&q=80",
     specs: [
@@ -69,7 +69,7 @@ const items = [
     code: "SKR",
     name: "Skip Ropes & Resistance",
     tagline: "Speed cardio ropes and dual-handle resistance tubes for full-body conditioning.",
-    color: "#FF5722",
+    color: "#4285F4",
     category: "Conditioning",
     image: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1600&q=80",
     specs: [
@@ -84,7 +84,7 @@ const items = [
     code: "OCR",
     name: "Octagon & Circle Rings",
     tagline: "Snap-clip reconfigurable hop rings — build custom agility cells on any surface.",
-    color: "#0891B2",
+    color: "#EA4335",
     category: "Footwork",
     image: "https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=1600&q=80",
     specs: [
@@ -99,7 +99,7 @@ const items = [
     code: "KPR",
     name: "Kids Play Range",
     tagline: "Virgin-plastic chairs and toddler furniture — safe, lightweight and fade-proof.",
-    color: "#16A34A",
+    color: "#34A853",
     category: "Play",
     image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1600&q=80",
     specs: [
@@ -114,7 +114,7 @@ const items = [
     code: "HHS",
     name: "Hula Hoops & Stumps",
     tagline: "FIG-standard gym hoops and moulded cricket stumps for target and ring drills.",
-    color: "#D97706",
+    color: "#FBBC05",
     category: "Target Drills",
     image: "https://images.unsplash.com/photo-1505666287802-931dc83948e9?auto=format&fit=crop&w=1600&q=80",
     specs: [
@@ -132,60 +132,66 @@ export default function EquipmentSection() {
   const item = items[active];
 
   return (
-    <section className="w-full bg-[#F9F9FB] font-flexa overflow-hidden">
+    <section id="equipment" className="w-full bg-[#FFF8F2] font-flexa overflow-hidden relative">
 
-      {/* ── Header ── */}
-      <div className="w-full max-w-[1400px] mx-auto px-6 pt-10 pb-12">
+      {/* Blueprint Dot Matrix Grid Background */}
+      <div
+        className="absolute inset-0 opacity-[0.06] pointer-events-none"
+        style={{
+          backgroundImage: "radial-gradient(#09090B 1.5px, transparent 1.5px)",
+          backgroundSize: "32px 32px",
+        }}
+      />
+
+      {/* Header */}
+      <div className="w-full max-w-[1400px] mx-auto px-6 pt-16 pb-12 relative z-10">
         <FadeIn direction="up" delay={0.1}>
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl border-2 border-[#09090B]/10 bg-white shadow-sm mb-5">
-            <span className="text-[#09090B] font-bebas text-sm tracking-widest uppercase">GoPlay Training Equipment</span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl border-3 border-[#09090B] bg-[#EA4335] text-white shadow-[3px_3px_0px_#09090B] mb-5 font-bold">
+            <span className="font-bebas text-sm tracking-widest uppercase">★ GOPLAY TRAINING EQUIPMENT ★</span>
           </div>
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5">
             <h2 className="font-bebas text-6xl sm:text-7xl text-[#09090B] uppercase tracking-tight leading-none">
               30+{" "}
-              <span className="relative inline-block text-[#FF5722]">
+              <span className="relative inline-block text-[#4285F4]">
                 Gear Essentials
-                <svg className="absolute -bottom-3 left-0 w-full h-4 fill-none text-[#FF5722]" viewBox="0 0 100 10" preserveAspectRatio="none">
+                <svg className="absolute -bottom-3 left-0 w-full h-4 fill-none text-[#4285F4]" viewBox="0 0 100 10" preserveAspectRatio="none">
                   <path d="M1,7c16-1.5,33-3.2,49-3.3c15,0,30,1.4,45,3.3" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
                 </svg>
               </span>
             </h2>
-            <p className="text-gray-500 text-base max-w-sm font-medium leading-relaxed lg:text-right">
+            <p className="text-gray-600 text-base max-w-sm font-medium leading-relaxed lg:text-right">
               From{" "}
-              <span className="font-bebas text-[#FF5722] tracking-wide">cones</span>{" "}to{" "}
-              <span className="font-bebas text-[#16A34A] tracking-wide">cricket stumps</span>{" "}—{" "}engineered for{" "}
-              <span className="font-bebas text-[#0891B2] tracking-wide">schools</span>,{" "}
-              <span className="font-bebas text-[#D97706] tracking-wide">academies</span>{" "}and{" "}
-              <span className="font-bebas text-[#FF5722] tracking-wide">fitness training</span>.
+              <span className="font-bebas text-[#4285F4] tracking-wide text-lg">cones</span>{" "}to{" "}
+              <span className="font-bebas text-[#EA4335] tracking-wide text-lg">cricket stumps</span>{" "}— engineered for schools, academies &amp; fitness centers.
             </p>
           </div>
         </FadeIn>
       </div>
 
-      {/* ── Main Panel: fixed-height, two-column ── */}
+      {/* Main Panel: Original fixed-height, two-column split layout restored */}
       <FadeIn direction="up" delay={0.15}>
-        <div className="w-full border-t-4 border-[#09090B]">
-          <div className="w-full max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+        <div className="w-full border-t-4 border-[#09090B] relative z-10">
+          <div className="w-full max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 bg-white">
 
-            {/* Left: compact item list — no expand, just click */}
-            <div className="lg:col-span-4 border-r-2 border-[#09090B]/8 flex flex-col">
+            {/* Left: compact item list */}
+            <div className="lg:col-span-4 border-r-3 border-[#09090B] flex flex-col">
               {items.map((it, idx) => {
                 const isActive = idx === active;
                 return (
                   <button
                     key={it.code}
                     onClick={() => setActive(idx)}
-                    className="relative w-full text-left flex items-center gap-4 px-6 py-[18px] border-b-2 border-[#09090B]/[0.07] group transition-all duration-200"
-                    style={{ backgroundColor: isActive ? `${it.color}0C` : "transparent" }}
+                    className="relative w-full text-left flex items-center gap-4 px-6 py-[18px] border-b-2 border-[#09090B]/10 group transition-all duration-200"
+                    style={{ backgroundColor: isActive ? `${it.color}15` : "transparent" }}
                   >
                     {/* Active left bar */}
                     {isActive && (
-                      <div className="absolute left-0 top-0 bottom-0 w-[3px] rounded-r-full" style={{ backgroundColor: it.color }} />
+                      <div className="absolute left-0 top-0 bottom-0 w-1.5" style={{ backgroundColor: it.color }} />
                     )}
 
                     {/* Number */}
                     <span
-                      className="font-bebas text-2xl w-7 shrink-0 leading-none transition-colors"
+                      className="font-bebas text-2xl w-7 shrink-0 leading-none transition-colors font-bold"
                       style={{ color: isActive ? it.color : "#09090B30" }}
                     >
                       {String(idx + 1).padStart(2, "0")}
@@ -194,7 +200,7 @@ export default function EquipmentSection() {
                     {/* Name */}
                     <span
                       className={`font-bebas text-xl uppercase tracking-wide flex-1 leading-tight transition-all duration-200 ${
-                        isActive ? "text-[#09090B]" : "text-[#09090B]/40 group-hover:text-[#09090B]/70"
+                        isActive ? "text-[#09090B] font-bold" : "text-[#09090B]/40 group-hover:text-[#09090B]/80"
                       }`}
                     >
                       {it.name}
@@ -203,21 +209,21 @@ export default function EquipmentSection() {
                     {/* Category — only on active */}
                     {isActive ? (
                       <span
-                        className="text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded-md shrink-0"
-                        style={{ color: it.color, backgroundColor: `${it.color}15` }}
+                        className="text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md shrink-0 border-2 border-[#09090B] shadow-[2px_2px_0px_#09090B] text-white"
+                        style={{ backgroundColor: it.color }}
                       >
                         {it.category}
                       </span>
                     ) : (
-                      <span className="font-mono text-[10px] text-[#09090B]/20 shrink-0 tracking-widest">{it.code}</span>
+                      <span className="font-mono text-[10px] text-[#09090B]/30 shrink-0 tracking-widest font-bold">{it.code}</span>
                     )}
                   </button>
                 );
               })}
             </div>
 
-            {/* Right: detail panel — changes on click, no scroll */}
-            <div className="lg:col-span-8 relative flex flex-col overflow-hidden bg-[#F9F9FB]" style={{ minHeight: "560px" }}>
+            {/* Right: detail panel */}
+            <div className="lg:col-span-8 relative flex flex-col overflow-hidden bg-[#FFF8F2]" style={{ minHeight: "560px" }}>
 
               {/* Equipment Background Material Image Overlay */}
               <div className="absolute inset-0 z-0 pointer-events-none">
@@ -225,26 +231,26 @@ export default function EquipmentSection() {
                   key={item.code}
                   src={item.image}
                   alt={item.name}
-                  className="w-full h-full object-cover opacity-45 scale-105 transition-all duration-700"
+                  className="w-full h-full object-cover opacity-35 scale-105 transition-all duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#F9F9FB]/90 via-[#F9F9FB]/75 to-[#F9F9FB]/40" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#FFF8F2]/95 via-[#FFF8F2]/80 to-[#FFF8F2]/45" />
               </div>
 
               {/* Giant background code watermark */}
               <span
-                className="absolute right-[-2%] bottom-[-4%] font-bebas leading-none select-none pointer-events-none"
-                style={{ fontSize: "clamp(130px, 18vw, 260px)", color: item.color, opacity: 0.05 }}
+                className="absolute right-[-2%] bottom-[-4%] font-bebas leading-none select-none pointer-events-none font-bold"
+                style={{ fontSize: "clamp(130px, 18vw, 260px)", color: item.color, opacity: 0.08 }}
               >
                 {item.code}
               </span>
 
               {/* Top meta bar */}
-              <div className="flex items-center gap-3 px-8 py-4 border-b-2 border-[#09090B]/[0.06] shrink-0">
-                <span className="font-mono text-xs text-[#09090B]/25 uppercase tracking-[0.2em]">
+              <div className="flex items-center gap-3 px-8 py-4 border-b-2 border-[#09090B]/10 shrink-0 relative z-10">
+                <span className="font-mono text-xs text-[#09090B]/40 uppercase tracking-[0.2em] font-bold">
                   {item.code} · {String(active + 1).padStart(2, "0")} of {items.length}
                 </span>
-                <div className="flex-1 h-px bg-[#09090B]/6" />
-                <span className="font-mono text-xs uppercase tracking-[0.15em]" style={{ color: item.color }}>
+                <div className="flex-1 h-px bg-[#09090B]/10" />
+                <span className="font-mono text-xs uppercase tracking-[0.15em] font-bold" style={{ color: item.color }}>
                   {item.category}
                 </span>
               </div>
@@ -255,12 +261,11 @@ export default function EquipmentSection() {
                 {/* Top block */}
                 <div>
                   <h3
-                    className="font-bebas text-6xl sm:text-7xl uppercase tracking-tight leading-none mb-4"
-                    style={{ color: "#09090B" }}
+                    className="font-bebas text-6xl sm:text-7xl uppercase tracking-tight leading-none mb-4 text-[#09090B]"
                   >
                     {item.name}
                   </h3>
-                  <p className="text-[#09090B]/50 text-[17px] leading-relaxed font-medium max-w-lg mb-8">
+                  <p className="text-[#09090B]/70 text-[17px] leading-relaxed font-medium max-w-lg mb-8 font-flexa">
                     {item.tagline}
                   </p>
 
@@ -269,11 +274,10 @@ export default function EquipmentSection() {
                     {item.specs.map((s) => (
                       <div
                         key={s.label}
-                        className="flex flex-col p-4 rounded-2xl border-2"
-                        style={{ borderColor: `${item.color}20`, backgroundColor: `${item.color}07` }}
+                        className="flex flex-col p-4 rounded-2xl border-2 border-[#09090B] bg-white shadow-[3px_3px_0px_#09090B]"
                       >
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-[#09090B]/35 mb-1.5">{s.label}</span>
-                        <span className="font-bebas text-lg text-[#09090B] leading-tight">{s.value}</span>
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1.5">{s.label}</span>
+                        <span className="font-bebas text-lg text-[#09090B] leading-tight font-bold">{s.value}</span>
                       </div>
                     ))}
                   </div>
@@ -286,8 +290,7 @@ export default function EquipmentSection() {
                     {item.usedFor.map((tag) => (
                       <span
                         key={tag}
-                        className="font-bebas text-sm uppercase tracking-wider px-3 py-1.5 rounded-lg border"
-                        style={{ color: item.color, borderColor: `${item.color}30`, backgroundColor: `${item.color}08` }}
+                        className="font-bebas text-sm uppercase tracking-wider px-3.5 py-1.5 rounded-xl border-2 border-[#09090B] bg-white text-[#09090B] font-bold shadow-[2px_2px_0px_#09090B]"
                       >
                         {tag}
                       </span>
@@ -296,7 +299,8 @@ export default function EquipmentSection() {
 
                   {/* CTA */}
                   <button
-                    className="flex items-center gap-2 font-bebas text-base uppercase tracking-wider px-6 py-3 rounded-xl border-2 border-[#09090B]/15 text-[#09090B] hover:border-[#09090B] transition-all duration-200 shrink-0"
+                    className="flex items-center gap-2 font-bebas text-base uppercase tracking-wider px-6 py-3 rounded-xl border-2 border-[#09090B] text-white shadow-[3px_3px_0px_#09090B] font-bold transition-all duration-200 shrink-0 hover:translate-x-1"
+                    style={{ backgroundColor: item.color }}
                   >
                     Request Info
                     <ArrowUpRight className="w-4 h-4" />
@@ -305,7 +309,7 @@ export default function EquipmentSection() {
               </div>
 
               {/* Accent bottom bar */}
-              <div className="h-1 w-full shrink-0 transition-all duration-300" style={{ backgroundColor: item.color }} />
+              <div className="h-1.5 w-full shrink-0 transition-all duration-300" style={{ backgroundColor: item.color }} />
             </div>
 
           </div>

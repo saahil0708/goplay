@@ -151,14 +151,24 @@ export default function ClientsSection() {
 
   return (
     <section className="w-full pt-24 pb-12 px-4 sm:px-6 relative overflow-hidden bg-[#FFF8F2] text-[#09090B] font-flexa">
-      {/* Spreading Ambient Lighting */}
-      <div className="absolute top-[10%] left-[-5%] w-[40%] h-[60%] bg-[#FF5722]/10 rounded-full blur-[120px] pointer-events-none z-0" />
-      <div className="absolute bottom-[-10%] right-[-5%] w-[30%] h-[50%] bg-[#0891B2]/10 rounded-full blur-[100px] pointer-events-none z-0" />
+
+      {/* Blueprint Dot Matrix Grid Background */}
+      <div
+        className="absolute inset-0 opacity-[0.06] pointer-events-none"
+        style={{
+          backgroundImage: "radial-gradient(#09090B 1.5px, transparent 1.5px)",
+          backgroundSize: "32px 32px",
+        }}
+      />
+
+      {/* Google Ambient Glow Blobs */}
+      <div className="absolute top-[10%] left-[-5%] w-[40%] h-[60%] bg-[#4285F4]/10 rounded-full blur-[120px] pointer-events-none z-0" />
+      <div className="absolute bottom-[-10%] right-[-5%] w-[30%] h-[50%] bg-[#34A853]/10 rounded-full blur-[100px] pointer-events-none z-0" />
 
       <div className="w-full max-w-[1350px] mx-auto relative z-10 flex flex-col">
         {/* Section Header */}
         <div className="mb-10">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl border-2 border-[#09090B] bg-[#A3E635] text-[#09090B] shadow-[3px_3px_0px_#09090B] mb-4 -rotate-1 font-bold">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-xl border-3 border-[#09090B] bg-[#FBBC05] text-[#09090B] shadow-[3px_3px_0px_#09090B] mb-4 -rotate-1 font-bold">
             <span className="font-bebas text-sm tracking-widest uppercase">
               ★ PROVEN TRUST &amp; REPUTATION ★
             </span>
@@ -166,9 +176,9 @@ export default function ClientsSection() {
 
           <h2 className="text-6xl sm:text-7xl lg:text-8xl font-bebas text-[#09090B] tracking-tight leading-none uppercase">
             Our Client{" "}
-            <span className="relative inline-block text-[#FF5722]">
+            <span className="relative inline-block text-[#4285F4]">
               Voices.
-              <svg className="absolute -bottom-3 left-0 w-full h-4 fill-none text-[#FF5722]" viewBox="0 0 100 10" preserveAspectRatio="none">
+              <svg className="absolute -bottom-3 left-0 w-full h-4 fill-none text-[#4285F4]" viewBox="0 0 100 10" preserveAspectRatio="none">
                 <path d="M1,7c16-1.5,33-3.2,49-3.3c15,0,30,1.4,45,3.3" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
               </svg>
             </span>
@@ -176,7 +186,7 @@ export default function ClientsSection() {
 
           <p className="text-lg sm:text-xl text-gray-600 font-medium leading-relaxed max-w-2xl mt-4 font-flexa">
             Hear directly from university directors, sports academies, and K-12 principal boards who trust GoPlay as their{" "}
-            <span className="font-bebas text-[#FF5722] tracking-wide text-2xl">turnkey infrastructure partner</span>.
+            <span className="font-bebas text-[#4285F4] tracking-wide text-2xl font-bold">turnkey infrastructure partner</span>.
           </p>
         </div>
 
@@ -199,17 +209,17 @@ export default function ClientsSection() {
           {/* Hanging Cards Container */}
           <div className="absolute top-0 left-0 w-full h-full">
             {duplicatedTestimonials.map((testimonial, idx) => {
-              // Vibrant Multi-Color Palette Cycling: Orange, Cyan, Lime Green, Gold, Dark Charcoal
+              // Google Theme Color Cycling
               const cardThemes = [
-                { bg: "bg-[#FF5722]", text: "text-white/95", hl: "text-white font-extrabold", name: "text-white", role: "text-white/80", clip: "bg-[#09090B]" },
-                { bg: "bg-white", text: "text-[#09090B]/80", hl: "text-[#0891B2]", name: "text-[#09090B]", role: "text-[#0891B2]", clip: "bg-[#0891B2]" },
-                { bg: "bg-[#0891B2]", text: "text-white/95", hl: "text-white font-extrabold", name: "text-white", role: "text-white/80", clip: "bg-[#FF5722]" },
-                { bg: "bg-[#16A34A]", text: "text-white/95", hl: "text-white font-extrabold", name: "text-white", role: "text-white/80", clip: "bg-[#09090B]" },
-                { bg: "bg-white", text: "text-[#09090B]/80", hl: "text-[#D97706]", name: "text-[#09090B]", role: "text-[#D97706]", clip: "bg-[#D97706]" },
+                { bg: "bg-[#4285F4]", text: "text-white/95", hl: "text-white font-extrabold", name: "text-white", role: "text-white/80", clip: "bg-[#09090B]" },
+                { bg: "bg-white", text: "text-[#09090B]/80", hl: "text-[#EA4335] font-extrabold", name: "text-[#09090B]", role: "text-[#EA4335]", clip: "bg-[#EA4335]" },
+                { bg: "bg-[#34A853]", text: "text-white/95", hl: "text-white font-extrabold", name: "text-white", role: "text-white/80", clip: "bg-[#09090B]" },
+                { bg: "bg-[#FBBC05]", text: "text-[#09090B]/95", hl: "text-[#09090B] font-extrabold", name: "text-[#09090B]", role: "text-[#09090B]/80", clip: "bg-[#4285F4]" },
+                { bg: "bg-white", text: "text-[#09090B]/80", hl: "text-[#4285F4] font-extrabold", name: "text-[#09090B]", role: "text-[#4285F4]", clip: "bg-[#4285F4]" },
               ];
 
               const theme = cardThemes[idx % cardThemes.length];
-              const isDarkCard = theme.bg !== "bg-white";
+              const isDarkCard = theme.bg !== "bg-white" && theme.bg !== "bg-[#FBBC05]";
 
               return (
                 <div
@@ -235,7 +245,7 @@ export default function ClientsSection() {
                     <div className="mb-4">
                       <span
                         className={`font-bebas text-xs uppercase tracking-widest px-3 py-1 rounded-xl border-2 border-[#09090B] font-bold ${
-                          isDarkCard ? "bg-white text-[#09090B]" : "bg-[#FF5722] text-white"
+                          isDarkCard ? "bg-white text-[#09090B]" : "bg-[#4285F4] text-white"
                         }`}
                       >
                         ★ {testimonial.highlight}
