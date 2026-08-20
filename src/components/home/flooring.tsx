@@ -104,16 +104,7 @@ export default function FlooringSection() {
   return (
     <section className="w-full py-24 bg-[#FFF8F2] relative overflow-hidden font-flexa">
 
-      {/* Blueprint Dot Matrix Grid Background */}
-      <div
-        className="absolute inset-0 opacity-[0.06] pointer-events-none"
-        style={{
-          backgroundImage: "radial-gradient(#09090B 1.5px, transparent 1.5px)",
-          backgroundSize: "32px 32px",
-        }}
-      />
-
-      {/* Google Ambient Blobs */}
+      {/* Google Color Ambient Blobs */}
       <div className="absolute top-0 right-[-10%] w-[500px] h-[500px] bg-[#4285F4]/10 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-0 left-[-10%] w-[500px] h-[500px] bg-[#34A853]/10 rounded-full blur-[120px] pointer-events-none" />
 

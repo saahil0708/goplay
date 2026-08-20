@@ -50,15 +50,6 @@ export default function StatsSection() {
   return (
     <section className="w-full py-20 bg-[#FFF8F2] relative overflow-hidden font-flexa">
       
-      {/* Blueprint Dot Matrix Grid Background */}
-      <div
-        className="absolute inset-0 opacity-[0.06] pointer-events-none"
-        style={{
-          backgroundImage: "radial-gradient(#09090B 1.5px, transparent 1.5px)",
-          backgroundSize: "32px 32px",
-        }}
-      />
-      
       {/* Google Ambient Color Blobs */}
       <div className="absolute top-10 left-[-10%] w-[450px] h-[450px] bg-[#4285F4]/10 rounded-full blur-[130px] pointer-events-none z-0" />
       <div className="absolute bottom-[-10%] left-1/3 w-[400px] h-[400px] bg-[#34A853]/10 rounded-full blur-[110px] pointer-events-none z-0" />
@@ -89,7 +80,7 @@ export default function StatsSection() {
           </FadeIn>
         </div>
 
-        {/* Stats Grid - Scattered & Unordered Cartoonish Rotation */}
+        {/* Stats Grid - Scattered & Unordered Cartoonish Rotation with Full Google Colors */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 relative z-10 pt-4 pb-6">
           {stats.map((stat, idx) => {
             const cardTransforms = [
@@ -101,24 +92,36 @@ export default function StatsSection() {
 
             const transformClass = cardTransforms[idx % cardTransforms.length];
 
+            // 4 Google Colors: Blue (#4285F4), Red (#EA4335), Green (#34A853), Yellow (#FBBC05)
+            const googleColors = [
+              { bg: "bg-[#4285F4]", text: "text-white", label: "text-white/80", val: "text-white", border: "border-white/20" },
+              { bg: "bg-[#EA4335]", text: "text-white", label: "text-white/80", val: "text-white", border: "border-white/20" },
+              { bg: "bg-[#34A853]", text: "text-white", label: "text-white/80", val: "text-white", border: "border-white/20" },
+              { bg: "bg-[#FBBC05]", text: "text-[#09090B]", label: "text-[#09090B]/80", val: "text-[#09090B]", border: "border-[#09090B]/15" },
+            ];
+
+            const theme = googleColors[idx % googleColors.length];
+
             return (
               <FadeIn key={idx} direction="up" delay={0.2 + idx * 0.1} className="h-full">
                 <div
-                  className={`h-full flex flex-col justify-between p-8 bg-white rounded-3xl ${stat.borderColor} ${stat.shadowColor} transition-all duration-300 ${transformClass} group hover:z-20 hover:scale-[1.03]`}
+                  className={`h-full flex flex-col justify-between p-8 rounded-3xl ${theme.bg} ${stat.borderColor} ${stat.shadowColor} transition-all duration-300 ${transformClass} group hover:z-20 hover:scale-[1.03]`}
                 >
                   {/* Icon & Label */}
                   <div>
-                    <div className={`w-14 h-14 rounded-2xl ${stat.bg} border-2 border-[#09090B] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-[3px_3px_0px_#09090B]`}>
-                      {stat.icon}
+                    <div className="w-14 h-14 rounded-2xl bg-white text-[#09090B] border-2 border-[#09090B] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-[3px_3px_0px_#09090B]">
+                      <span className="text-[#09090B]">{stat.icon}</span>
                     </div>
-                    <span className="font-bebas text-gray-500 text-lg tracking-wider uppercase font-bold">{stat.label}</span>
-                    <h3 className="font-bebas text-7xl text-[#09090B] leading-none mt-2 mb-4 font-bold" style={{ color: stat.accent }}>
+                    <span className={`font-bebas text-lg tracking-wider uppercase font-bold ${theme.label}`}>
+                      {stat.label}
+                    </span>
+                    <h3 className={`font-bebas text-7xl leading-none mt-2 mb-4 font-bold ${theme.val}`}>
                       {stat.value}
                     </h3>
                   </div>
 
                   {/* Description */}
-                  <p className="text-gray-600 text-sm font-semibold leading-relaxed border-t-2 border-dashed border-gray-200 pt-4">
+                  <p className={`text-sm font-semibold leading-relaxed border-t-2 border-dashed ${theme.border} pt-4 ${theme.text}`}>
                     {stat.desc}
                   </p>
 

@@ -13,54 +13,102 @@ import ContactCTASection from "@/components/home/contact";
 import Footer from "@/components/global/footer";
 import SmoothScrollProvider from "@/components/global/smooth-scroll";
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "GoPlay Infrastructure",
+  "image": "https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=1200&h=630&q=80",
+  "@id": "https://goplay.in",
+  "url": "https://goplay.in",
+  "telephone": "+911800467529",
+  "priceRange": "₹₹₹",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Industrial Area Phase 8B",
+    "addressLocality": "Mohali",
+    "addressRegion": "Punjab",
+    "postalCode": "160055",
+    "addressCountry": "IN"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 30.7046,
+    "longitude": 76.7179
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "opens": "09:00",
+    "closes": "19:00"
+  },
+  "sameAs": [
+    "https://instagram.com/goplayinfra",
+    "https://linkedin.com/company/goplayinfra"
+  ],
+  "areaServed": "India",
+  "knowsAbout": [
+    "Synthetic Sports Turf",
+    "PU Cushion Flooring",
+    "EPDM Running Tracks",
+    "Padel Court Construction",
+    "Playground Equipment"
+  ]
+};
+
 export default function App() {
   return (
     <SmoothScrollProvider>
-      <main className="bg-[#F8F9FA]" suppressHydrationWarning>
-        {/* Turf background scoped to only the hero area */}
-        <div className="relative overflow-hidden isolate" suppressHydrationWarning>
-          <div className="absolute inset-0 -z-10 pointer-events-none" suppressHydrationWarning>
-            <img
-              src="/images/hero-turf.png"
-              alt="Hero sports turf background"
-              className="w-full h-full object-cover object-center"
-            />
-          </div>
+      {/* Structured JSON-LD Data for Search Engines */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      <main className="bg-[#FFF8F2]" suppressHydrationWarning>
+        {/* Hero Section */}
+        <header className="relative overflow-hidden isolate" suppressHydrationWarning>
           <Navbar />
           <Hero />
-        </div>
+        </header>
 
         {/* Stats Counter Section */}
-        <div suppressHydrationWarning><StatsSection /></div>
+        <section aria-label="Infrastructure Statistics" suppressHydrationWarning><StatsSection /></section>
 
         {/* Flooring Systems Section */}
-        <div suppressHydrationWarning><FlooringSection /></div>
+        <section aria-label="Flooring Systems & Synthetic Turf" suppressHydrationWarning><FlooringSection /></section>
 
         {/* Equipment Catalog Section */}
-        <div suppressHydrationWarning><EquipmentSection /></div>
+        <section aria-label="Training & Play Equipment" suppressHydrationWarning><EquipmentSection /></section>
 
         {/* Real Work & Project Showcase Gallery Section */}
-        <div suppressHydrationWarning><GallerySection /></div>
+        <section aria-label="Project Gallery & Video Showcase" suppressHydrationWarning><GallerySection /></section>
 
         {/* How It Works Section */}
-        <div suppressHydrationWarning><HowItWorksSection /></div>
+        <section aria-label="4-Phase Turnkey Process" suppressHydrationWarning><HowItWorksSection /></section>
 
-        {/* 15 Core Services Section */}
-        <div suppressHydrationWarning><ServicesSection /></div>
+        {/* Services Section */}
+        <section aria-label="Sports Engineering Services" suppressHydrationWarning><ServicesSection /></section>
 
-        {/* Hanging Physics String Client Voices Section */}
-        <div suppressHydrationWarning><ClientsSection /></div>
+        {/* Client Voices Section */}
+        <section aria-label="Client Testimonials & Case Studies" suppressHydrationWarning><ClientsSection /></section>
 
-        {/* Why Choose Us & Institutional Clients Section */}
-        <div suppressHydrationWarning><WhyChooseUsSection /></div>
+        {/* Why Choose Us Section */}
+        <section aria-label="Why Choose GoPlay Infrastructure" suppressHydrationWarning><WhyChooseUsSection /></section>
 
-        {/* Technical FAQ Intel Section */}
-        <div suppressHydrationWarning><FAQSection /></div>
+        {/* FAQ Section */}
+        <section aria-label="Frequently Asked Technical Questions" suppressHydrationWarning><FAQSection /></section>
 
-        {/* GoPlay Promise & Interactive Project Contact Form */}
-        <div suppressHydrationWarning><ContactCTASection /></div>
+        {/* Contact Form Section */}
+        <section aria-label="Get In Touch & Project Estimate" suppressHydrationWarning><ContactCTASection /></section>
 
-        {/* Standalone Global Footer */}
+        {/* Footer */}
         <div suppressHydrationWarning><Footer /></div>
       </main>
     </SmoothScrollProvider>

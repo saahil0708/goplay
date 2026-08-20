@@ -71,15 +71,6 @@ export default function GallerySection() {
   return (
     <section id="gallery" className="w-full py-20 bg-[#FFF8F2] relative overflow-hidden font-flexa text-[#09090B]">
 
-      {/* Blueprint Dot Matrix Grid Background */}
-      <div
-        className="absolute inset-0 opacity-[0.06] pointer-events-none"
-        style={{
-          backgroundImage: "radial-gradient(#09090B 1.5px, transparent 1.5px)",
-          backgroundSize: "32px 32px",
-        }}
-      />
-
       {/* Google Color Ambient Lighting */}
       <div className="absolute top-1/4 left-[-5%] w-[500px] h-[500px] bg-[#4285F4]/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-1/4 right-[-5%] w-[500px] h-[500px] bg-[#EA4335]/10 rounded-full blur-[140px] pointer-events-none" />

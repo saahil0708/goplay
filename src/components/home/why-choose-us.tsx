@@ -89,15 +89,6 @@ export default function WhyChooseUsSection() {
   return (
     <section id="why-us" className="w-full py-24 bg-[#FFF8F2] relative overflow-hidden font-flexa">
 
-      {/* Blueprint Dot Matrix Grid Background */}
-      <div
-        className="absolute inset-0 opacity-[0.06] pointer-events-none"
-        style={{
-          backgroundImage: "radial-gradient(#09090B 1.5px, transparent 1.5px)",
-          backgroundSize: "32px 32px",
-        }}
-      />
-
       {/* Spreading Ambient Color Lighting Blobs */}
       <div className="absolute -top-32 left-[-10%] w-[600px] h-[600px] bg-[#4285F4]/10 rounded-full blur-[150px] pointer-events-none" />
       <div className="absolute top-1/4 right-[-10%] w-[600px] h-[600px] bg-[#EA4335]/10 rounded-full blur-[150px] pointer-events-none" />

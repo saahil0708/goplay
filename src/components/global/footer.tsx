@@ -9,15 +9,6 @@ export default function Footer() {
       {/* Outer Light Section */}
       <div className="w-full bg-[#FFF8F2] text-[#09090B] pt-16 pb-14 relative overflow-hidden border-t-4 border-[#09090B]">
 
-        {/* Blueprint Dot Matrix Grid Background */}
-        <div
-          className="absolute inset-0 opacity-[0.06] pointer-events-none"
-          style={{
-            backgroundImage: "radial-gradient(#09090B 1.5px, transparent 1.5px)",
-            backgroundSize: "32px 32px",
-          }}
-        />
-
         <div className="w-full max-w-[1320px] mx-auto px-6 relative z-20">
 
           {/* Upper Nav & Tagline Block */}

@@ -23,24 +23,15 @@ export default function Hero() {
         <img
           src="https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=1920&q=80"
           alt="Hero Sports Field Background"
-          className="w-full h-full object-cover opacity-[0.08]"
+          className="w-full h-full object-cover opacity-60"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FFF8F2]/90 via-[#FFF8F2]/60 to-[#FFF8F2]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FFF8F2]/80 via-[#FFF8F2]/50 to-[#FFF8F2]" />
       </div>
 
       {/* Google Color Ambient Glow Blobs */}
       <div className="absolute -top-20 left-[-5%] w-[500px] h-[500px] bg-[#4285F4]/15 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute top-1/4 right-[-5%] w-[500px] h-[500px] bg-[#EA4335]/15 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-0 left-1/3 w-[450px] h-[450px] bg-[#34A853]/15 rounded-full blur-[130px] pointer-events-none" />
-
-      {/* Cartoonish Tactical Blueprint Dot Matrix Grid Background */}
-      <div
-        className="absolute inset-0 opacity-[0.08] pointer-events-none z-0"
-        style={{
-          backgroundImage: "radial-gradient(#09090B 1.5px, transparent 1.5px)",
-          backgroundSize: "32px 32px",
-        }}
-      />
 
       <div className="w-full max-w-[1400px] mx-auto px-6 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
@@ -124,11 +115,10 @@ export default function Hero() {
             <div className="flex items-center gap-3 mb-4 w-full justify-center lg:justify-start">
               <button
                 onClick={() => setActiveDivision("flooring")}
-                className={`flex items-center gap-2 font-bebas text-base uppercase tracking-wider px-5 py-2.5 rounded-xl border-3 border-[#09090B] transition-all ${
-                  activeDivision === "flooring"
+                className={`flex items-center gap-2 font-bebas text-base uppercase tracking-wider px-5 py-2.5 rounded-xl border-3 border-[#09090B] transition-all ${activeDivision === "flooring"
                     ? "bg-[#4285F4] text-white shadow-[3px_3px_0px_#09090B] font-bold"
                     : "bg-white text-[#09090B] hover:bg-gray-100"
-                }`}
+                  }`}
               >
                 <Layers className="w-4 h-4" />
                 01. Sports Flooring &amp; Turf
@@ -136,11 +126,10 @@ export default function Hero() {
 
               <button
                 onClick={() => setActiveDivision("equipment")}
-                className={`flex items-center gap-2 font-bebas text-base uppercase tracking-wider px-5 py-2.5 rounded-xl border-3 border-[#09090B] transition-all ${
-                  activeDivision === "equipment"
+                className={`flex items-center gap-2 font-bebas text-base uppercase tracking-wider px-5 py-2.5 rounded-xl border-3 border-[#09090B] transition-all ${activeDivision === "equipment"
                     ? "bg-[#EA4335] text-white shadow-[3px_3px_0px_#09090B] font-bold"
                     : "bg-white text-[#09090B] hover:bg-gray-100"
-                }`}
+                  }`}
               >
                 <Dumbbell className="w-4 h-4" />
                 02. Training &amp; Play Equipment

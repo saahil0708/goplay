@@ -134,15 +134,6 @@ export default function EquipmentSection() {
   return (
     <section id="equipment" className="w-full bg-[#FFF8F2] font-flexa overflow-hidden relative">
 
-      {/* Blueprint Dot Matrix Grid Background */}
-      <div
-        className="absolute inset-0 opacity-[0.06] pointer-events-none"
-        style={{
-          backgroundImage: "radial-gradient(#09090B 1.5px, transparent 1.5px)",
-          backgroundSize: "32px 32px",
-        }}
-      />
-
       {/* Header */}
       <div className="w-full max-w-[1400px] mx-auto px-6 pt-16 pb-12 relative z-10">
         <FadeIn direction="up" delay={0.1}>

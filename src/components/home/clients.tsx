@@ -152,15 +152,6 @@ export default function ClientsSection() {
   return (
     <section className="w-full pt-24 pb-12 px-4 sm:px-6 relative overflow-hidden bg-[#FFF8F2] text-[#09090B] font-flexa">
 
-      {/* Blueprint Dot Matrix Grid Background */}
-      <div
-        className="absolute inset-0 opacity-[0.06] pointer-events-none"
-        style={{
-          backgroundImage: "radial-gradient(#09090B 1.5px, transparent 1.5px)",
-          backgroundSize: "32px 32px",
-        }}
-      />
-
       {/* Google Ambient Glow Blobs */}
       <div className="absolute top-[10%] left-[-5%] w-[40%] h-[60%] bg-[#4285F4]/10 rounded-full blur-[120px] pointer-events-none z-0" />
       <div className="absolute bottom-[-10%] right-[-5%] w-[30%] h-[50%] bg-[#34A853]/10 rounded-full blur-[100px] pointer-events-none z-0" />
