@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { Phone, Mail, MapPin, Clock, Sparkles, ShieldCheck, CheckCircle2 } from "lucide-react";
 
@@ -6,19 +5,6 @@ export default function ContactHero() {
   return (
     <section className="relative w-full min-h-[440px] sm:min-h-[480px] bg-[#FFF8F2] text-[#09090B] font-flexa overflow-hidden flex items-center justify-center">
       
-      {/* Background Ambient Field Imagery with Vignette */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        <Image
-          src="https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=1920&q=80"
-          alt="GoPlay Sports Infrastructure Consultation Desk"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover opacity-35 scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FFF8F2]/90 via-[#FFF8F2]/65 to-[#FFF8F2]" />
-      </div>
-
       {/* Google Color Ambient Glow Blobs */}
       <div className="absolute -top-24 left-[15%] w-[600px] h-[600px] bg-[#4285F4]/15 rounded-full blur-[140px] pointer-events-none z-10" />
       <div className="absolute top-1/4 right-[15%] w-[550px] h-[550px] bg-[#34A853]/15 rounded-full blur-[140px] pointer-events-none z-10" />

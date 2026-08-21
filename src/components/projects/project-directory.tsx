@@ -154,10 +154,10 @@ export default function ProjectsDirectory() {
 
         {/* ── SPLIT SCREEN EXPLORER ── */}
         {filteredProjects.length > 0 && activeProject ? (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             
-            {/* LEFT COLUMN: Compact List Index (5 cols) */}
-            <div className="lg:col-span-5 space-y-3.5 max-h-[850px] overflow-y-auto pr-1 no-scrollbar">
+            {/* LEFT COLUMN: Compact List Index (5 or 6 cols) */}
+            <div className="lg:col-span-5 space-y-3 max-h-[720px] overflow-y-auto pr-1 no-scrollbar">
               <div className="flex items-center justify-between pb-2 border-b-2 border-[#09090B]/20">
                 <span className="text-xs font-bold text-gray-600 uppercase tracking-wider">
                   Select Project ({filteredProjects.length} Available)
@@ -174,18 +174,20 @@ export default function ProjectsDirectory() {
                   <div
                     key={project.id}
                     onClick={() => handleSelectProject(project)}
-                    className={`group relative p-4 rounded-2xl border-3 transition-all duration-200 cursor-pointer flex items-center gap-4 ${
+                    className={`group relative p-3.5 rounded-2xl border-3 transition-all duration-200 cursor-pointer flex items-center gap-3.5 ${
                       isSelected
-                        ? "bg-white border-[#09090B] shadow-[5px_5px_0px_#4285F4] -translate-x-1"
+                        ? "bg-white border-[#09090B] shadow-[4px_4px_0px_#4285F4] -translate-x-1"
                         : "bg-white/70 border-[#09090B]/40 hover:bg-white hover:border-[#09090B] hover:shadow-[3px_3px_0px_#09090B]"
                     }`}
                   >
                     {/* Thumbnail */}
-                    <div className="relative w-18 h-18 sm:w-20 sm:h-20 shrink-0 rounded-xl overflow-hidden border-2 border-[#09090B] bg-gray-100">
-                      <img
+                    <div className="relative w-16 h-16 shrink-0 rounded-xl overflow-hidden border-2 border-[#09090B] bg-gray-100">
+                      <Image
                         src={project.image}
                         alt={project.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        fill
+                        sizes="64px"
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                       {isSelected && (
                         <div className="absolute inset-0 bg-[#4285F4]/20 ring-2 ring-inset ring-[#4285F4]" />
@@ -199,35 +201,35 @@ export default function ProjectsDirectory() {
                           {project.client}
                         </span>
                         <span
-                          className="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md border border-[#09090B] text-white shrink-0"
+                          className="px-2 py-0.5 text-[9px] font-bold uppercase rounded-md border border-[#09090B] text-white shrink-0"
                           style={{ backgroundColor: project.accentColor }}
                         >
                           {project.badge.replace("★ ", "")}
                         </span>
                       </div>
 
-                      <h4 className={`font-bebas text-xl sm:text-2xl leading-tight truncate mt-0.5 ${
+                      <h4 className={`font-bebas text-lg sm:text-xl leading-tight truncate mt-0.5 ${
                         isSelected ? "text-[#4285F4]" : "text-[#09090B] group-hover:text-[#4285F4]"
                       }`}>
                         {project.title}
                       </h4>
 
-                      <div className="flex items-center gap-3 text-xs text-gray-600 font-semibold mt-1">
-                        <span className="inline-flex items-center gap-1">
-                          <MapPin size={11} className="text-[#EA4335]" />
+                      <div className="flex items-center gap-2.5 text-[11px] text-gray-600 font-semibold mt-0.5">
+                        <span className="inline-flex items-center gap-1 truncate">
+                          <MapPin size={10} className="text-[#EA4335] shrink-0" />
                           {project.location}
                         </span>
                         <span>•</span>
-                        <span>{project.area}</span>
+                        <span className="shrink-0">{project.area}</span>
                       </div>
                     </div>
 
                     {/* Chevron Indicator */}
                     <div className="shrink-0">
-                      <div className={`w-8 h-8 rounded-xl border-2 border-[#09090B] flex items-center justify-center transition-colors ${
+                      <div className={`w-7 h-7 rounded-lg border-2 border-[#09090B] flex items-center justify-center transition-colors ${
                         isSelected ? "bg-[#4285F4] text-white" : "bg-[#FFF8F2] text-gray-400 group-hover:text-[#09090B]"
                       }`}>
-                        <ChevronRight size={16} />
+                        <ChevronRight size={14} />
                       </div>
                     </div>
                   </div>
@@ -235,17 +237,17 @@ export default function ProjectsDirectory() {
               })}
             </div>
 
-            {/* RIGHT COLUMN: Sticky Active Project Showcase (7 cols) */}
+            {/* RIGHT COLUMN: Compact Active Project Showcase (7 cols) */}
             <div className="lg:col-span-7 lg:sticky lg:top-24">
-              <div className="bg-white border-4 border-[#09090B] rounded-3xl shadow-[8px_8px_0px_#09090B] overflow-hidden">
+              <div className="bg-white border-4 border-[#09090B] rounded-3xl shadow-[6px_6px_0px_#09090B] overflow-hidden">
                 
-                {/* Active Hero Image Visual */}
-                <div className="relative w-full h-[320px] sm:h-[400px] overflow-hidden border-b-3 border-[#09090B] bg-[#FFF8F2]">
+                {/* Active Hero Image Visual - Reduced Height */}
+                <div className="relative w-full h-[220px] sm:h-[250px] overflow-hidden border-b-3 border-[#09090B] bg-[#FFF8F2]">
                   <Image
                     src={activeProject.gallery?.[activeImageIndex] || activeProject.image}
                     alt={activeProject.title}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 800px"
+                    sizes="(max-width: 1024px) 100vw, 700px"
                     className="object-cover transition-all duration-500"
                   />
 
@@ -253,26 +255,26 @@ export default function ProjectsDirectory() {
                   <div className="absolute inset-0 bg-gradient-to-t from-[#09090B]/70 via-transparent to-transparent" />
 
                   {/* Top Badges */}
-                  <div className="absolute top-4 left-4 z-10 flex items-center gap-2">
+                  <div className="absolute top-3 left-3 z-10 flex items-center gap-2">
                     <span
-                      className="px-4 py-1.5 text-xs sm:text-sm font-bebas tracking-wider uppercase rounded-xl border-2 border-[#09090B] shadow-[3px_3px_0px_#09090B] text-white font-bold"
+                      className="px-3 py-1 text-xs font-bebas tracking-wider uppercase rounded-xl border-2 border-[#09090B] shadow-[2px_2px_0px_#09090B] text-white font-bold"
                       style={{ backgroundColor: activeProject.accentColor }}
                     >
                       {activeProject.badge}
                     </span>
-                    <span className="px-3 py-1 text-xs font-bold uppercase rounded-xl border-2 border-[#09090B] bg-white text-[#09090B] shadow-[2px_2px_0px_#09090B]">
+                    <span className="px-2.5 py-0.5 text-[11px] font-bold uppercase rounded-xl border-2 border-[#09090B] bg-white text-[#09090B] shadow-[2px_2px_0px_#09090B]">
                       {activeProject.category}
                     </span>
                   </div>
 
                   {/* Bottom Image Sub-bar */}
-                  <div className="absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between text-white text-xs font-bold">
-                    <span className="inline-flex items-center gap-1.5 bg-[#09090B]/80 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/20">
-                      <MapPin size={14} className="text-[#EA4335]" />
+                  <div className="absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between text-white text-[11px] font-bold">
+                    <span className="inline-flex items-center gap-1.5 bg-[#09090B]/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/20">
+                      <MapPin size={12} className="text-[#EA4335]" />
                       {activeProject.location}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 bg-[#09090B]/80 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/20">
-                      <Calendar size={14} className="text-[#4285F4]" />
+                    <span className="inline-flex items-center gap-1.5 bg-[#09090B]/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/20">
+                      <Calendar size={12} className="text-[#4285F4]" />
                       Completed {activeProject.year}
                     </span>
                   </div>
@@ -280,8 +282,8 @@ export default function ProjectsDirectory() {
 
                 {/* Gallery Thumbnail Selector (if multiple images) */}
                 {activeProject.gallery && activeProject.gallery.length > 1 && (
-                  <div className="flex items-center gap-2.5 px-6 py-3 bg-[#FFF8F2] border-b-2 border-[#09090B]/20">
-                    <span className="text-xs font-bold text-gray-500 uppercase tracking-wider mr-2">
+                  <div className="flex items-center gap-2 px-5 py-2 bg-[#FFF8F2] border-b-2 border-[#09090B]/20">
+                    <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mr-1">
                       Views:
                     </span>
                     {activeProject.gallery.map((img, i) => (
@@ -290,90 +292,90 @@ export default function ProjectsDirectory() {
                         type="button"
                         suppressHydrationWarning
                         onClick={() => setActiveImageIndex(i)}
-                        className={`relative w-14 h-10 rounded-lg overflow-hidden border-2 transition-all ${
+                        className={`relative w-11 h-8 rounded-lg overflow-hidden border-2 transition-all ${
                           activeImageIndex === i
                             ? "border-[#4285F4] scale-105 shadow-[2px_2px_0px_#09090B]"
                             : "border-[#09090B] opacity-60 hover:opacity-100"
                         }`}
                       >
-                        <Image src={img} alt="View thumbnail" fill sizes="56px" className="object-cover" />
+                        <Image src={img} alt="View thumbnail" fill sizes="44px" className="object-cover" />
                       </button>
                     ))}
                   </div>
                 )}
 
-                {/* Showcase Details Body */}
-                <div className="p-6 sm:p-8 space-y-6">
+                {/* Showcase Details Body - Tightened & Optimized */}
+                <div className="p-5 sm:p-6 space-y-4">
                   
                   {/* Title & Client */}
                   <div>
-                    <span className="text-xs font-bold text-gray-500 uppercase tracking-widest block mb-1">
-                      INSTITUTIONAL CLIENT: {activeProject.client}
+                    <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest block mb-0.5">
+                      CLIENT: {activeProject.client}
                     </span>
-                    <h3 className="font-bebas text-3xl sm:text-5xl text-[#09090B] tracking-wide leading-tight">
+                    <h3 className="font-bebas text-2xl sm:text-3xl lg:text-4xl text-[#09090B] tracking-wide leading-tight">
                       {activeProject.title}
                     </h3>
-                    <p className="text-gray-700 text-sm sm:text-base font-medium leading-relaxed mt-2.5">
+                    <p className="text-gray-700 text-xs sm:text-sm font-medium leading-relaxed mt-1.5">
                       {activeProject.description}
                     </p>
                   </div>
 
                   {/* 4-Block Technical Blueprint */}
                   <div>
-                    <div className="flex items-center gap-2 mb-3">
-                      <Layers size={18} className="text-[#4285F4]" />
-                      <span className="font-bebas text-lg tracking-wider text-[#09090B] uppercase">
-                        ENGINEERING SPECIFICATION
+                    <div className="flex items-center gap-1.5 mb-2">
+                      <Layers size={15} className="text-[#4285F4]" />
+                      <span className="font-bebas text-base tracking-wider text-[#09090B] uppercase">
+                        SPECIFICATION &amp; METRICS
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-                      <div className="p-3 rounded-2xl bg-[#FFF8F2] border-2 border-[#09090B] shadow-[2px_2px_0px_#09090B]">
-                        <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block">Surface</span>
-                        <span className="font-bebas text-base text-[#09090B] font-bold block mt-0.5 leading-tight">{activeProject.specs.surface}</span>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                      <div className="p-2 sm:p-2.5 rounded-xl bg-[#FFF8F2] border-2 border-[#09090B] shadow-[2px_2px_0px_#09090B]">
+                        <span className="text-[9px] font-bold text-gray-500 uppercase tracking-wider block">Surface</span>
+                        <span className="font-bebas text-sm sm:text-base text-[#09090B] font-bold block mt-0.5 leading-tight truncate">{activeProject.specs.surface}</span>
                       </div>
-                      <div className="p-3 rounded-2xl bg-[#FFF8F2] border-2 border-[#09090B] shadow-[2px_2px_0px_#09090B]">
-                        <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block">Subbase</span>
-                        <span className="font-bebas text-base text-[#09090B] font-bold block mt-0.5 leading-tight">{activeProject.specs.subbase}</span>
+                      <div className="p-2 sm:p-2.5 rounded-xl bg-[#FFF8F2] border-2 border-[#09090B] shadow-[2px_2px_0px_#09090B]">
+                        <span className="text-[9px] font-bold text-gray-500 uppercase tracking-wider block">Subbase</span>
+                        <span className="font-bebas text-sm sm:text-base text-[#09090B] font-bold block mt-0.5 leading-tight truncate">{activeProject.specs.subbase}</span>
                       </div>
-                      <div className="p-3 rounded-2xl bg-[#FFF8F2] border-2 border-[#09090B] shadow-[2px_2px_0px_#09090B]">
-                        <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block">Standard</span>
-                        <span className="font-bebas text-base text-[#34A853] font-bold block mt-0.5 leading-tight">{activeProject.specs.certification}</span>
+                      <div className="p-2 sm:p-2.5 rounded-xl bg-[#FFF8F2] border-2 border-[#09090B] shadow-[2px_2px_0px_#09090B]">
+                        <span className="text-[9px] font-bold text-gray-500 uppercase tracking-wider block">Standard</span>
+                        <span className="font-bebas text-sm sm:text-base text-[#34A853] font-bold block mt-0.5 leading-tight truncate">{activeProject.specs.certification}</span>
                       </div>
-                      <div className="p-3 rounded-2xl bg-[#FFF8F2] border-2 border-[#09090B] shadow-[2px_2px_0px_#09090B]">
-                        <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block">Warranty</span>
-                        <span className="font-bebas text-base text-[#EA4335] font-bold block mt-0.5 leading-tight">{activeProject.specs.warranty}</span>
+                      <div className="p-2 sm:p-2.5 rounded-xl bg-[#FFF8F2] border-2 border-[#09090B] shadow-[2px_2px_0px_#09090B]">
+                        <span className="text-[9px] font-bold text-gray-500 uppercase tracking-wider block">Warranty</span>
+                        <span className="font-bebas text-sm sm:text-base text-[#EA4335] font-bold block mt-0.5 leading-tight truncate">{activeProject.specs.warranty}</span>
                       </div>
                     </div>
                   </div>
 
                   {/* Highlights Checklist */}
-                  <div className="space-y-2">
-                    <span className="text-xs font-bold text-gray-500 uppercase tracking-wider block">
-                      Included Deliverables &amp; Hardware:
+                  <div className="space-y-1.5">
+                    <span className="text-[11px] font-bold text-gray-500 uppercase tracking-wider block">
+                      Key Deliverables &amp; Hardware:
                     </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {activeProject.features.map((feat, i) => (
-                        <div key={i} className="flex items-start gap-2 p-2.5 rounded-xl bg-[#FFF8F2] border border-[#09090B]/30 text-xs font-semibold text-[#09090B]">
-                          <CheckCircle2 size={15} className="text-[#34A853] shrink-0 mt-0.5" />
-                          <span>{feat}</span>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                      {activeProject.features.slice(0, 4).map((feat, i) => (
+                        <div key={i} className="flex items-start gap-1.5 p-2 rounded-lg bg-[#FFF8F2] border border-[#09090B]/30 text-[11px] sm:text-xs font-semibold text-[#09090B]">
+                          <CheckCircle2 size={13} className="text-[#34A853] shrink-0 mt-0.5" />
+                          <span className="line-clamp-1">{feat}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
                   {/* Bottom Action Strip */}
-                  <div className="pt-5 border-t-3 border-[#09090B] flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <div className="text-xs font-bold text-gray-600">
-                      ⚡ Turnkey execution completed in <span className="text-[#09090B] font-bold underline">{activeProject.specs.timeline}</span>
+                  <div className="pt-3.5 border-t-2 border-dashed border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div className="text-[11px] font-bold text-gray-600">
+                      ⚡ Turnkey execution in <span className="text-[#09090B] font-bold underline">{activeProject.specs.timeline}</span>
                     </div>
 
                     <Link
-                      href="#contact"
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#4285F4] text-white border-2 border-[#09090B] shadow-[4px_4px_0px_#09090B] font-bebas text-xl tracking-wider hover:bg-[#34A853] hover:shadow-[2px_2px_0px_#09090B] hover:translate-x-0.5 hover:translate-y-0.5 transition-all font-bold"
+                      href="/contact"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#4285F4] text-white border-2 border-[#09090B] shadow-[3px_3px_0px_#09090B] font-bebas text-lg tracking-wider hover:bg-[#34A853] hover:shadow-[2px_2px_0px_#09090B] hover:translate-x-0.5 hover:translate-y-0.5 transition-all font-bold"
                     >
                       <span>BUILD A SIMILAR ARENA</span>
-                      <ArrowRight size={18} />
+                      <ArrowRight size={16} />
                     </Link>
                   </div>
 

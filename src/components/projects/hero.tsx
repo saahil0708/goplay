@@ -1,23 +1,9 @@
-import Image from "next/image";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { Trophy, Award, MapPin, Sparkles, Building2, ShieldCheck } from "lucide-react";
 
 export default function ProjectsHero() {
   return (
     <section className="relative w-full min-h-[520px] sm:min-h-[580px] bg-[#FFF8F2] text-[#09090B] font-flexa overflow-hidden border-b-4 border-[#09090B] flex items-center justify-center">
-
-      {/* Clear Hero Background Sports Field Image */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        <Image
-          src="https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=1920&q=80"
-          alt="GoPlay Sports Infrastructure Stadium Portfolio"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover opacity-60 scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FFF8F2]/80 via-[#FFF8F2]/50 to-[#FFF8F2]" />
-      </div>
 
       {/* Google Color Ambient Glow Blobs */}
       <div className="absolute -top-24 left-[15%] w-[600px] h-[600px] bg-[#4285F4]/15 rounded-full blur-[140px] pointer-events-none z-10" />
@@ -78,7 +64,7 @@ export default function ProjectsHero() {
             Explore 150+ turnkey installations engineered across India — from{" "}
             <span className="font-bebas text-[#4285F4] tracking-wide text-xl font-bold">FIFA synthetic turfs</span> and{" "}
             <span className="font-bebas text-[#EA4335] tracking-wide text-xl font-bold">panoramic Padel courts</span> to{" "}
-            <span className="font-bebas text-[#FBBC05] text-[#09090B] px-2.5 py-0.5 rounded-lg border-2 border-[#09090B] bg-[#FBBC05] font-bold text-lg shadow-[2px_2px_0px_#09090B]">IAAF tracks</span> and{" "}
+            <span className="font-bebas text-[#FFFAFA] px-2.5 py-0.5 rounded-lg border-2 border-[#09090B] bg-[#FBBC05] font-bold text-lg shadow-[2px_2px_0px_#09090B]">IAAF tracks</span> and{" "}
             <span className="font-bebas text-[#34A853] tracking-wide text-xl font-bold">certified play arenas</span>.
           </p>
 

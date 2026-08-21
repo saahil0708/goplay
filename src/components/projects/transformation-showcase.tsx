@@ -34,7 +34,7 @@ const TRANSFORMATION_CASES: TransformationCase[] = [
     location: "Rajpura, Punjab",
     timeline: "24 Days",
     accentColor: "#EA4335",
-    beforeImage: "https://images.unsplash.com/photo-1541888946425-d0fbb18086f6?auto=format&fit=crop&w=1200&q=80", // Raw construction site / earthwork
+    beforeImage: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80", // Raw construction site / earthwork
     afterImage: "https://images.unsplash.com/photo-1554068865-24cecd4e34b8?auto=format&fit=crop&w=1200&q=80", // Finished panoramic court
     beforeLabel: "BEFORE: Barren Rocky Soil Ground",
     afterLabel: "AFTER: Dual Panoramic Glass Padel Arena",

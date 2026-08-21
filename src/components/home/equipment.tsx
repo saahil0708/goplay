@@ -42,7 +42,7 @@ const items = [
     tagline: "Flat and round rung speed ladders — single and multi-colour, fixed or movable.",
     color: "#34A853",
     category: "Speed & Coordination",
-    image: "https://images.unsplash.com/photo-1517649763962-0c623266ddc0?auto=format&fit=crop&w=1600&q=80",
+    image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1600&q=80",
     specs: [
       { label: "Series", value: "HLFF / HLFM / HLR" },
       { label: "Rungs", value: "Movable flat" },

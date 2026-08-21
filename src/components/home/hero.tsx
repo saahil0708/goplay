@@ -18,20 +18,16 @@ export default function Hero() {
   const [activeDivision, setActiveDivision] = useState<"flooring" | "equipment">("flooring");
 
   return (
-    <section id="hero" className="relative w-full min-h-[90vh] pb-24 pt-10 flex items-center justify-center font-flexa overflow-hidden">
+    <section id="hero" className="relative w-full min-h-[90vh] pb-24 pt-10 flex items-center justify-center font-flexa overflow-hidden bg-[#FFF8F2]">
 
-      {/* Hero Background Sports Image Overlay */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        <Image
-          src="https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=1920&q=80"
-          alt="Hero Sports Field Background"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover opacity-60"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FFF8F2]/80 via-[#FFF8F2]/50 to-[#FFF8F2]" />
-      </div>
+      {/* Subtle Whisper Polka Dots Pattern */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-[0.08]"
+        style={{
+          backgroundImage: "radial-gradient(#09090B 1px, transparent 1px)",
+          backgroundSize: "28px 28px"
+        }}
+      />
 
       {/* Google Color Ambient Glow Blobs */}
       <div className="absolute -top-20 left-[-5%] w-[500px] h-[500px] bg-[#4285F4]/15 rounded-full blur-[140px] pointer-events-none" />
@@ -66,7 +62,7 @@ export default function Hero() {
               <span className="text-[#EA4335] font-bebas tracking-wide">Experiences.</span>
             </h1>
 
-            {/* Sub-paragraph (Slightly Trimmed & Concise) */}
+            {/* Sub-paragraph */}
             <p className="text-[#09090B]/80 text-lg sm:text-[20px] leading-relaxed mb-8 max-w-[90%] font-medium">
               End-to-end sports &amp; play infrastructure — from{" "}
               <span className="font-bebas text-[#4285F4] tracking-wide text-xl font-bold">synthetic turf</span> &amp;{" "}
@@ -76,19 +72,19 @@ export default function Hero() {
 
             {/* Dual Action Cartoon Buttons with Offset Shadow */}
             <div className="flex flex-wrap items-center gap-4 mb-12">
-              <a
-                href="#contact"
-                className="flex items-center gap-2 font-bebas text-xl uppercase tracking-wider px-8 py-4 rounded-xl bg-[#4285F4] text-white border-3 border-[#09090B] shadow-[4px_4px_0px_#09090B] hover:translate-x-1 hover:translate-y-1 transition-all font-bold"
+              <Link
+                href="/contact"
+                className="flex items-center gap-2 font-bebas text-xl uppercase tracking-wider px-8 py-4 rounded-xl bg-[#4285F4] text-white border-3 border-[#09090B] shadow-[4px_4px_0px_#09090B] hover:bg-[#34A853] hover:translate-x-0.5 hover:translate-y-0.5 transition-all font-bold group"
               >
                 Start Your Project
-                <ArrowUpRight className="w-5 h-5" />
-              </a>
+                <ArrowUpRight className="w-5 h-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </Link>
 
               <a
                 href="#services"
-                className="flex items-center gap-2 font-bebas text-xl uppercase tracking-wider px-8 py-4 rounded-xl bg-white text-[#09090B] border-3 border-[#09090B] shadow-[4px_4px_0px_#09090B] hover:bg-[#FBBC05] transition-all font-bold"
+                className="flex items-center gap-2 font-bebas text-xl uppercase tracking-wider px-8 py-4 rounded-xl bg-white text-[#09090B] border-3 border-[#09090B] shadow-[4px_4px_0px_#09090B] hover:bg-[#FBBC05] hover:translate-x-0.5 hover:translate-y-0.5 transition-all font-bold"
               >
-                Download Catalogue
+                Explore Catalogue
                 <Download className="w-5 h-5 text-[#34A853]" />
               </a>
             </div>

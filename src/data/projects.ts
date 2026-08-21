@@ -39,7 +39,7 @@ export const PROJECTS_DATA: Project[] = [
     image: "https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=1200&q=80",
     gallery: [
       "https://images.unsplash.com/photo-1529900748604-07564a03e7a6?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=80"
+      "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=1200&q=80"
     ],
     description: "Full-scale 11v11 championship football field with 50mm diamond monofilament synthetic grass, cellular subbase drainage, and organic infill.",
     specs: {
