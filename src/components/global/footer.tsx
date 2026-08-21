@@ -44,9 +44,9 @@ export default function Footer() {
               </div>
               <div className="flex flex-col space-y-2">
                 <span className="text-gray-400 text-xs font-mono uppercase tracking-widest mb-1 font-bold">Legal</span>
-                <a href="#" className="hover:text-[#EA4335] transition-colors">Privacy</a>
-                <a href="#" className="hover:text-[#EA4335] transition-colors">Terms</a>
-                <a href="#" className="hover:text-[#EA4335] transition-colors">Cookies</a>
+                <Link href="/contact" className="hover:text-[#EA4335] transition-colors">Privacy Policy</Link>
+                <Link href="/contact" className="hover:text-[#EA4335] transition-colors">Terms of Service</Link>
+                <Link href="/contact" className="hover:text-[#EA4335] transition-colors">ISO Certifications</Link>
               </div>
             </div>
           </div>
@@ -122,18 +122,42 @@ export default function Footer() {
                 </p>
 
                 {/* Social Icon Row */}
-                <div className="flex items-center gap-4 text-[#09090B]">
-                  <a href="#" className="p-2.5 rounded-xl border-2 border-[#09090B] bg-[#FFF8F2] hover:bg-[#4285F4] hover:text-white transition-colors shadow-[2px_2px_0px_#09090B]" aria-label="Instagram">
-                    <FiInstagram className="w-5 h-5" />
+                <div className="flex items-center gap-3 text-[#09090B]">
+                  <a
+                    href="https://instagram.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2.5 rounded-xl border-2 border-[#09090B] bg-[#FFF8F2] hover:bg-[#4285F4] hover:text-white transition-colors shadow-[2px_2px_0px_#09090B]"
+                    aria-label="Visit GoPlay on Instagram"
+                  >
+                    <FiInstagram className="w-5 h-5" aria-hidden="true" />
                   </a>
-                  <a href="#" className="p-2.5 rounded-xl border-2 border-[#09090B] bg-[#FFF8F2] hover:bg-[#EA4335] hover:text-white transition-colors shadow-[2px_2px_0px_#09090B]" aria-label="LinkedIn">
-                    <FiLinkedin className="w-5 h-5" />
+                  <a
+                    href="https://linkedin.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2.5 rounded-xl border-2 border-[#09090B] bg-[#FFF8F2] hover:bg-[#EA4335] hover:text-white transition-colors shadow-[2px_2px_0px_#09090B]"
+                    aria-label="Visit GoPlay on LinkedIn"
+                  >
+                    <FiLinkedin className="w-5 h-5" aria-hidden="true" />
                   </a>
-                  <a href="#" className="p-2.5 rounded-xl border-2 border-[#09090B] bg-[#FFF8F2] hover:bg-[#34A853] hover:text-white transition-colors shadow-[2px_2px_0px_#09090B]" aria-label="Twitter">
-                    <FiTwitter className="w-5 h-5" />
+                  <a
+                    href="https://twitter.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2.5 rounded-xl border-2 border-[#09090B] bg-[#FFF8F2] hover:bg-[#34A853] hover:text-white transition-colors shadow-[2px_2px_0px_#09090B]"
+                    aria-label="Visit GoPlay on Twitter"
+                  >
+                    <FiTwitter className="w-5 h-5" aria-hidden="true" />
                   </a>
-                  <a href="#" className="p-2.5 rounded-xl border-2 border-[#09090B] bg-[#FFF8F2] hover:bg-[#FBBC05] hover:text-[#09090B] transition-colors shadow-[2px_2px_0px_#09090B]" aria-label="YouTube">
-                    <FiYoutube className="w-5 h-5" />
+                  <a
+                    href="https://youtube.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2.5 rounded-xl border-2 border-[#09090B] bg-[#FFF8F2] hover:bg-[#FBBC05] hover:text-[#09090B] transition-colors shadow-[2px_2px_0px_#09090B]"
+                    aria-label="Visit GoPlay on YouTube"
+                  >
+                    <FiYoutube className="w-5 h-5" aria-hidden="true" />
                   </a>
                 </div>
               </div>

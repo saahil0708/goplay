@@ -10,9 +10,9 @@ export default function WhoWeAre() {
       
       {/* Background Subtle Sport Blueprint Grid Texture */}
       <div 
-        className="absolute inset-0 opacity-[0.035] pointer-events-none"
+        className="absolute inset-0 opacity-[0.026] pointer-events-none"
         style={{
-          backgroundImage: `linear-gradient(#09090B 1.5px, transparent 1.5px), linear-gradient(90deg, #09090B 1.5px, transparent 1.5px)`,
+          backgroundImage: `linear-gradient(#09090B 1px, transparent 1px), linear-gradient(90deg, #09090B 1px, transparent 1px)`,
           backgroundSize: "40px 40px"
         }}
       />

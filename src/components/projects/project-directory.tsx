@@ -59,9 +59,9 @@ export default function ProjectsDirectory() {
       
       {/* Background Subtle Grid Texture */}
       <div 
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
+        className="absolute inset-0 opacity-[0.006] pointer-events-none"
         style={{
-          backgroundImage: `linear-gradient(#09090B 1.5px, transparent 1.5px), linear-gradient(90deg, #09090B 1.5px, transparent 1.5px)`,
+          backgroundImage: `linear-gradient(#09090B 1px, transparent 1px), linear-gradient(90deg, #09090B 1px, transparent 1px)`,
           backgroundSize: "40px 40px"
         }}
       />

@@ -22,7 +22,7 @@ export default function Hero() {
 
       {/* Subtle Whisper Polka Dots Pattern */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-[0.08]"
+        className="absolute inset-0 pointer-events-none opacity-[0.015]"
         style={{
           backgroundImage: "radial-gradient(#09090B 1px, transparent 1px)",
           backgroundSize: "28px 28px"
